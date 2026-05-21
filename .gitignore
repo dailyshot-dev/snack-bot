@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.pyc
+.playwright/
+.DS_Store
+logs/
+debug_*.html
+debug_*.py
+debug_*.png
+home.html
+login.html
+search.html
+search_mobile.html

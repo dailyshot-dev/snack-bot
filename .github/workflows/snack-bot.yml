@@ -1,0 +1,36 @@
+name: snack-bot
+
+on:
+  schedule:
+    # 매주 금요일 UTC 02:00 = KST 11:00
+    - cron: "0 2 * * 5"
+  workflow_dispatch:
+
+jobs:
+  run:
+    name: Run snack-bot
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Install Playwright browsers
+        run: playwright install chromium --with-deps
+
+      - name: Run snack-bot
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          COUPANG_EMAIL: ${{ secrets.COUPANG_EMAIL }}
+          COUPANG_PASSWORD: ${{ secrets.COUPANG_PASSWORD }}
+        run: python -m src.main
